@@ -2,12 +2,13 @@
 
 #show math.sum: math.limits
 #show math.product: math.limits
+#show math.xor: math.limits
+#show math.xor.big: math.limits
 #show math.union: math.limits
 #show math.union.big: math.limits
 #show math.inter: math.limits
 #show math.inter.big: math.limits
 #show math.integral: math.limits
-#show math.xor.big: math.limits
 #show link: set text(fill: blue)
 
 #import "@preview/commute:0.3.0": arr, commutative-diagram, node
@@ -813,6 +814,13 @@
 - $M$ is left-$R$-module, if $m in M$ has $ann(m) = R$, then $1_R m = 0_M$ and so $m = 0_M$. I.e. $ann(m) = R <==> m = 0$
 - Let $R$ commutative ring and $M$ a left-$R$-module. Note _not_ all $I subideal R$ are s.t. $M$ an $quo(R / I)$-module
   - Well-definedness: for any $r in R$ and $i in I$, consider $r^prime := r + i$ s.t. $r$ and $r^prime$ have the same image in $quo(R/I)$, then we need $ forall mu in M #h(1em) r mu = r^prime mu $ which means $(r-r^prime) mu = 0$ and thus $I subideal ann(M)$.
+- Consider $M$, $N$ both $R$-module and $M xor N$ direct sum. $b$ bilinear and $f$ homomorphism both $M xor N -> M^prime$
+  - $f((mu_0+mu_1, nu_0+nu_1)) =^xor f((mu_0, nu_0) + (mu_1, nu_1)) =^hom f((mu_0, nu_0)) + f((mu_1, nu_1))$
+  - $
+      b((mu_0+mu_1, nu_0+nu_1)) & =^"bilinear" b((mu_0, nu_0 + nu_1)) + b((mu_1, nu_0 + nu_1)) \
+                                & =^"bilinear" b((mu_0, nu_0)) + b((mu_0, nu_1)) + b((mu_1, nu_0)) + b((mu_1, nu_1))
+    $
+  - For direct sum, homomorphism is straightforward, while bilinear forms have "cross" terms!
 
 === Questions
 
