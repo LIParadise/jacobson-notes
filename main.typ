@@ -177,6 +177,9 @@
 - In general we cannot find $quo(G / H) inj G$
   - $quo(Q_8 / {plus.minus 1}) tilde.eq V_4$ the Klein-$4$ group, but there's no monomorphism $V_4 -> Q_8$ for $V_4$ has $3$ order-$2$ elements while $Q_8$ has only $1$.
   - $ZZ surj quo(ZZ / (2 ZZ))$ but $ZZ$ has no element of order $2$
+- Consider inner semidirect product: to be a semidirect product i.e. $phi: H -> aut(K)$ and $H times.l K$, $H inter K = {e}$
+  - Semidirect product iff short exact sequence $1 -> K inj G surj^psi H -> 1$ _splits_: by short exact, $psi$ is surjective, and to be _split_ we need some $phi: H inj G$ homomorphism s.t. $ psi compose phi = id_H $
+    - For instance, $Q_8$ is not a semidirect product of its normal subgroups: ${plus.minus 1, plus.minus i}$ is normal ($[Q_8 : {plus.minus 1, plus.minus i}] = 2$ and index $2$ is always normal), but then the quotient $quo(G/K) tilde.eq H$ is simply ${plus.minus 1}$ and so we need to pick some $phi(-1) = q in Q_8$ in particular to achieve $psi compose phi = id_H$, $q$ has to be in ${plus.minus j, plus.minus k}$, and we simply cannot find such homomorphism: $ (plus.minus j)^2 = (plus.minus k)^2 = -1 $
 
 === Exercises
 
