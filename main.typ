@@ -849,6 +849,17 @@
   - Easy to see $tor(M) submodule M$
   - $M$ is called _torsion module_ if $tor(M) = M$
   - (theorem 3.10, p.190) $M$ f.g. over PID $D$ and $M = xor.big_(i=1)^s D z_i$ where $ann(z_i) = {0}$ iff $r <= i <= s$, then $tor(M) = xor.big_(i=1)^r D z_i$
+- (3.11, p.190) $D$ PID and $gcd(g, h) = 1$ then we have
+  - $M = D x$, $ann(x) = (d)$, and $d = g h$, then $M = D y xor D z$ where $ann(y) = (g)$ and $ann(z) = (h)$
+    - Claim: $ann(h x) = (g)$
+      - $supset.eq$: $g (h x) = d x = 0$
+      - $subset.eq$: $alpha h x = 0 ==>
+        (alpha h) in ann(x) = (d) ==>
+        d divides alpha h ==>^(d = g h)
+        g h divides alpha h ==>^"domain"
+        g divides alpha$
+        - We used only commutative domain and premise that $ann(x) = (d)$
+  - $M = D y + D z$ s.t. $ann(y) = (g)$ and $ann(z) = (h)$, then $M = D y xor D z = D x$ where we may pick $x = y + z$
 
 === Generic Remarks
 
@@ -880,3 +891,6 @@
   - #link(<Cayley-rings-are-but-endomorphism-of-abelian-groups>)[Cayley]!
 - $dim$ is ambiguous since for any $R$ with nontrivial ideals, $R$ itself as $R$-module would have several nontrivial submodules. OTOH we know f.g. modules over PID can be factorized uniquely (up to ideals in $R$) as $ xor.big_(i=1)^l quo(D / ((d_i))) xor xor.big_(i=l+1)^k D $ in particular we got _elementary factors_ i.e. the prime powers $p_j^(e_(i j))$ in the set of factorizations of $d_i = product_(j=1)^(k_i) p_j^(e_(i j))$. What are preserved under module homomorphisms?
   - Rank of linear transformations over vector spaces $phi: F -> F^prime$ tells us the $dim(im(phi))$: if we got spanning vectors ${f_i} subset.eq F$ then $im({f_i})$ is exactly $im(phi)$ and thus, as matrices, the product has rank $dim(im(phi))$ also. This also exlains why in matrix multiplication rank of product might be less then either of the operands: when the vectors happens not to span certain location in domain s.t. some of $im(phi)$ got lost.
+- F.g. modules over PID, $phi: M -> N$ module homomorphism and $ M = (quo(D / ((p^mu))) = D m) xor M^prime $ and $ N = (quo(D / ((p^nu))) = D n) xor N^prime $ where can $m in M$ be mapped to? Say when $mu = 3$, $nu = 2$?
+  - E.g. $M = quo(ZZ / ((125)))$ and $N = quo(ZZ / ((25)))$ both f.g. over $ZZ$ as modules, then $m = 1_M$ can be mapped to anything in $N$
+  - E.g. $M = quo(ZZ / ((125)))$ and $N = quo(ZZ / ((3125)))$ both f.g. over $ZZ$ as modules, then $m = 1_M$ can only be mapped to ${overline(0), overline(25), overline(50), overline(75), dots, overline(3100)}$
